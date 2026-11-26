@@ -1,1 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية النور — دورة تحفيظ القرآن الكريم عن بُعد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #064e3b;
+            --emerald-mid: #047857;
+            --emerald-light: #ecfdf5;
+            --gold: #d97706;
+            --gold-soft: #fef3c7;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 14px 60px;
+        }
+
+        /* --- الشريط العلوي --- */
+        .top-bar {
+            background: var(--emerald);
+            color: var(--white);
+            text-align: center;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .top-bar span {
+            color: #fde68a;
+        }
+
+        /* --- قسم البداية (Hero) --- */
+        .hero-card {
+            background: linear-gradient(145deg, #064e3b 0%, #065f46 60%, #047857 100%);
+            color: var(--white);
+            border-radius: 26px;
+            padding: 32px 20px;
+            margin-top: 18px;
+            text-align: center;
+            box-shadow: 0 16px 35px rgba(6, 78, 59, 0.22);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .academy-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(253, 230, 138, 0.45);
+            color: #fde68a;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .quran-verse {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            color: #fef3c7;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 1.9rem;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: #e2e8f0;
+            max-width: 600px;
+            margin: 0 auto 22px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.05rem;
+            padding: 14px 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+            transition: 0.2s;
+        }
+
+        .hero-cta:hover {
+            background: #b45309;
+        }
+
+        /* --- البطاقات العامة --- */
+        .section-card {
+            background: var(--white);
+            border-radius: 22px;
+            padding: 24px 18px;
+            margin-top: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--emerald);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        /* --- مميزات البرنامج --- */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .pillar-box {
+            background: var(--emerald-light);
+            border: 1px solid #a7f3d0;
+            border-radius: 16px;
+            padding: 15px 14px;
+        }
+
+        .pillar-box h3 {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--emerald);
+            margin-bottom: 4px;
+        }
+
+        .pillar-box p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        /* --- المسارات التعليمية --- */
+        .tracks-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 13px 14px;
+            border-radius: 14px;
+        }
+
+        .track-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--emerald);
+            color: var(--white);
+            font-weight: 900;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .track-item strong {
+            display: block;
+            font-size: 0.98rem;
+            color: var(--text);
+        }
+
+        .track-item span {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        /* --- الباقات --- */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .plan-card {
+            border: 2px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 18px 14px;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .plan-card.featured {
+            border-color: var(--gold);
+            background: #fffbeb;
+        }
+
+        .plan-tag {
+            display: inline-block;
+            background: var(--emerald);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 50px;
+            margin-bottom: 8px;
+        }
+
+        .plan-card.featured .plan-tag {
+            background: var(--gold);
+        }
+
+        .plan-name {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .plan-price {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--emerald);
+            margin-bottom: 8px;
+        }
+
+        .plan-price small {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .plan-features {
+            list-style: none;
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-weight: 700;
+            line-height: 1.9;
+        }
+
+        /* --- استمارة التسجيل --- */
+        .register-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 26px 18px;
+            margin-top: 20px;
+            border: 2px solid var(--emerald);
+            box-shadow: 0 14px 32px rgba(6, 78, 59, 0.1);
+        }
+
+        .register-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--emerald);
+            margin-bottom: 4px;
+        }
+
+        .register-sub {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.96rem;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--emerald);
+        }
+
+        .radio-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .radio-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 12px 10px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: 0.15s;
+        }
+
+        .radio-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .radio-card:has(input:checked) {
+            background: var(--emerald);
+            color: var(--white);
+            border-color: var(--emerald);
+        }
+
+        .radio-card small {
+            font-size: 0.82rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .summary-box {
+            background: var(--emerald-light);
+            border: 1.5px dashed var(--emerald);
+            border-radius: 16px;
+            padding: 15px;
+            margin: 18px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.93rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #a7f3d0;
+            padding-top: 8px;
+            margin-top: 6px;
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: var(--emerald);
+            color: var(--white);
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25);
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: #043927;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border: 1px solid #fca5a5;
+        }
+
+        /* --- نافذة تأكيد التسجيل --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 9999;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 460px;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 2px solid var(--emerald);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .check-circle {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: var(--emerald);
+            font-size: 2rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .modal-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--emerald);
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .receipt-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 13px;
+            text-align: right;
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .modal-close-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: var(--emerald);
+            color: var(--white);
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        @media (max-width: 560px) {
+            .pillars-grid, .plans-grid, .row-2, .radio-cards {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 1.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>أكاديمية النور</span> • التسجيلات مفتوحة للدورة الجديدة عن بُعد (للرجال والنساء والأطفال)
+    </div>
+
+    <div class="container">
+        <!-- قسم الواجهة -->
+        <section class="hero-card">
+            <span class="academy-badge">برنامج تحفيظ وتصحيح التلاوة عن بُعد</span>
+            <p class="quran-verse">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</p>
+            <h1 class="hero-title">احفظ كتاب الله بإتقان وتلاوة صحيحة من بيتك</h1>
+            <p class="hero-desc">
+                حلقات مباشرة عبر الهاتف بأفواج صغيرة، خطة حفظ مرنة تناسب وقتك، ومتابعة أسبوعية مع مشايخ ومعلمات مجازين.
+            </p>
+            <a href="#register-section" class="hero-cta">سجّل الآن في الدورة</a>
+        </section>
+
+        <!-- مميزات الأكاديمية -->
+        <section class="section-card">
+            <h2 class="section-heading">لماذا تختار أكاديمية النور؟</h2>
+            <div class="pillars-grid">
+                <div class="pillar-box">
+                    <h3>حلقات مباشرة عن بُعد</h3>
+                    <p>حصص تفاعلية صوتية ومرئية عبر الهاتف دون الحاجة للتنقل.</p>
+                </div>
+                <div class="pillar-box">
+                    <h3>تصحيح التلاوة والتجويد</h3>
+                    <p>ضبط مخارج الحروف وأحكام التلاوة برواية ورش عن نافع.</p>
+                </div>
+                <div class="pillar-box">
+                    <h3>أفواج منفصلة ومنظمة</h3>
+                    <p>أفواج خاصة بالرجال، وأخرى للنساء، وأفواج تربوية للأطفال.</p>
+                </div>
+                <div class="pillar-box">
+                    <h3>سجل متابعة أسبوعي</h3>
+                    <p>تقييم دوري للحفظ والمراجعة مع شهادة إتمام لكل مستوى.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- المسارات المتاحة -->
+        <section class="section-card">
+            <h2 class="section-heading">المسارات المتوفرة في الدورة</h2>
+            <div class="tracks-list">
+                <div class="track-item">
+                    <div class="track-num">1</div>
+                    <div>
+                        <strong>مسار الحفظ المكثف (3 إلى 5 أحزاب شهرياً)</strong>
+                        <span>مناسب لأصحاب الهمم العالية مع ورد يومي ومراجعة تراكمية.</span>
+                    </div>
+                </div>
+                <div class="track-item">
+                    <div class="track-num">2</div>
+                    <div>
+                        <strong>مسار الحفظ الميسّر (حزب إلى حزبين شهرياً)</strong>
+                        <span>مناسب للطلبة والموظفين وربات البيوت بجدول مرن 3 حصص أسبوعياً.</span>
+                    </div>
+                </div>
+                <div class="track-item">
+                    <div class="track-num">3</div>
+                    <div>
+                        <strong>مسار تصحيح التلاوة وإتقان جزء عمّ وتبارك</strong>
+                        <span>للمبتدئين والأطفال لبناء أساس سليم في النطق والتجويد.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- باقات الاشتراك -->
+        <section class="section-card">
+            <h2 class="section-heading">باقات الاشتراك الشهري</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <span class="plan-tag">الأكثر طلباً</span>
+                    <div class="plan-name">الحلقة الجماعية</div>
+                    <div class="plan-price">1500 دج <small>/ شهرياً</small></div>
+                    <ul class="plan-features">
+                        <li>✓ 3 حصص مباشرة في الأسبوع</li>
+                        <li>✓ فوج لا يتجاوز 8 طلاب</li>
+                        <li>✓ تصحيح التلاوة والمراجعة</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card featured">
+                    <span class="plan-tag">متابعة خاصة</span>
+                    <div class="plan-name">الحلقة الفردية</div>
+                    <div class="plan-price">3000 دج <small>/ شهرياً</small></div>
+                    <ul class="plan-features">
+                        <li>✓ 3 حصص فردية (طالب واحد)</li>
+                        <li>✓ اختيار التوقيت المناسب لك</li>
+                        <li>✓ خطة حفظ ومراجعة مخصصة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- استمارة التسجيل -->
+        <section class="register-card" id="register-section">
+            <h2 class="register-title">استمارة التسجيل في الدورة</h2>
+            <p class="register-sub">املأ معلوماتك وسنتواصل معك لتحديد الفوج وإجراء حصة تحديد المستوى</p>
+
+            <form id="registerForm">
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="fullName">الاسم واللقب *</label>
+                        <input type="text" id="fullName" required placeholder="مثال: عبد الرحمن بن علي">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف / واتساب *</label>
+                        <input type="tel" id="phone" required pattern="[0-9+\s]{9,15}" placeholder="05 / 06 / 07 ...">
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="category">الفئة *</label>
+                        <select id="category" required>
+                            <option value="رجال">رجال</option>
+                            <option value="نساء">نساء</option>
+                            <option value="أطفال (7 - 14 سنة)">أطفال (7 - 14 سنة)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="wilaya">الولاية *</label>
+                        <select id="wilaya" required>
+                            <option value="">اختر الولاية</option>
+                            <option value="الجزائر">الجزائر</option>
+                            <option value="وهران">وهران</option>
+                            <option value="قسنطينة">قسنطينة</option>
+                            <option value="سطيف">سطيف</option>
+                            <option value="تيارت">تيارت</option>
+                            <option value="البليدة">البليدة</option>
+                            <option value="باتنة">باتنة</option>
+                            <option value="تلمسان">تلمسان</option>
+                            <option value="تمنراست">تمنراست</option>
+                            <option value="ولاية أخرى">ولاية أخرى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="track">المسار المطلوب *</label>
+                        <select id="track" required>
+                            <option value="الحفظ الميسّر">الحفظ الميسّر</option>
+                            <option value="الحفظ المكثف">الحفظ المكثف</option>
+                            <option value="تصحيح التلاوة وجزء عمّ">تصحيح التلاوة وجزء عمّ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredTime">الفترة المناسبة للحصص *</label>
+                        <select id="preferredTime" required>
+                            <option value="الفترة الصباحية (08:00 - 11:00)">الفترة الصباحية (08:00 - 11:00)</option>
+                            <option value="الفترة المسائية (17:00 - 19:30)">الفترة المسائية (17:00 - 19:30)</option>
+                            <option value="الفترة الليلية (20:30 - 22:30)">الفترة الليلية (20:30 - 22:30)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>اختر الباقة *</label>
+                    <div class="radio-cards">
+                        <label class="radio-card">
+                            <input type="radio" name="plan" value="الحلقة الجماعية" data-price="1500" checked>
+                            <span>الحلقة الجماعية</span>
+                            <small>1500 دج / شهرياً</small>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="plan" value="الحلقة الفردية" data-price="3000">
+                            <span>الحلقة الفردية</span>
+                            <small>3000 دج / شهرياً</small>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>المسار المختار:</span>
+                        <span id="summaryTrack">الحفظ الميسّر</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>نوع الحلقة:</span>
+                        <span id="summaryPlan">الحلقة الجماعية</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>رسوم الاشتراك الشهري:</span>
+                        <span id="summaryPrice">1500 دج</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">سجّل الآن</button>
+                <div class="status-msg" id="statusMsg"></div>
+            </form>
+        </section>
+
+        <p class="footer-note">أكاديمية النور لتحفيظ القرآن الكريم • نموذج عرض صفحة هبوط</p>
+    </div>
+
+    <!-- نافذة تأكيد التسجيل -->
+    <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="check-circle">✓</div>
+            <h3 class="modal-title">تم استلام طلب تسجيلك بنجاح</h3>
+            <p class="modal-text">سيتم تأكيد تسجيلك والاتصال بك في أقرب وقت لتحديد موعد حصة تحديد المستوى.</p>
+            <div class="receipt-box" id="receiptBox"></div>
+            <button type="button" class="modal-close-btn" id="closeModalBtn">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        // إعدادات بوت التلجرام (@Shopzia_bot) لاستعراض وصول التسجيلات مباشرة
+        const TELEGRAM_BOT_TOKEN = "9062514091:AAHm62piMF5Gxg7G8TywFpm0Ap0AIiITTyw";
+        const TELEGRAM_CHAT_ID = "5141147404";
+
+        const trackEl = document.getElementById("track");
+        const planRadios = document.querySelectorAll('input[name="plan"]');
+        const summaryTrackEl = document.getElementById("summaryTrack");
+        const summaryPlanEl = document.getElementById("summaryPlan");
+        const summaryPriceEl = document.getElementById("summaryPrice");
+        const registerForm = document.getElementById("registerForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const statusMsg = document.getElementById("statusMsg");
+        const confirmModal = document.getElementById("confirmModal");
+        const receiptBox = document.getElementById("receiptBox");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+
+        function getSelectedPlan() {
+            return document.querySelector('input[name="plan"]:checked');
+        }
+
+        function updateSummary() {
+            const plan = getSelectedPlan();
+            summaryTrackEl.textContent = trackEl.value;
+            summaryPlanEl.textContent = plan.value;
+            summaryPriceEl.textContent = `${plan.dataset.price} دج`;
+        }
+
+        trackEl.addEventListener("change", updateSummary);
+        planRadios.forEach(r => r.addEventListener("change", updateSummary));
+
+        closeModalBtn.addEventListener("click", () => {
+            confirmModal.classList.remove("active");
+        });
+
+        confirmModal.addEventListener("click", (e) => {
+            if (e.target === confirmModal) confirmModal.classList.remove("active");
+        });
+
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const category = document.getElementById("category").value;
+            const wilaya = document.getElementById("wilaya").value;
+            const track = trackEl.value;
+            const preferredTime = document.getElementById("preferredTime").value;
+            const plan = getSelectedPlan();
+            const planName = plan.value;
+            const planPrice = plan.dataset.price;
+
+            const messageText =
+`📖 تسجيل جديد — أكاديمية النور
+👤 الاسم واللقب: ${fullName}
+📞 الهاتف / واتساب: ${phone}
+👥 الفئة: ${category}
+📍 الولاية: ${wilaya}
+📚 المسار: ${track}
+⏰ التوقيت المناسب: ${preferredTime}
+🏷️ الباقة: ${planName}
+💰 الاشتراك الشهري: ${planPrice} دج`;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "جاري إرسال طلب التسجيل...";
+            statusMsg.style.display = "none";
+
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: messageText
+                    })
+                });
+
+                const data = await res.json();
+                if (!data.ok) throw new Error("TELEGRAM_ERROR");
+
+                receiptBox.innerHTML =
+                    `<div><strong>المسجّل:</strong> ${fullName} (${phone})</div>` +
+                    `<div><strong>الفئة والولاية:</strong> ${category} — ${wilaya}</div>` +
+                    `<div><strong>المسار والباقة:</strong> ${track} (${planName})</div>` +
+                    `<div><strong>التوقيت:</strong> ${preferredTime}</div>` +
+                    `<div><strong>الاشتراك الشهري:</strong> ${planPrice} دج</div>`;
+
+                confirmModal.classList.add("active");
+                registerForm.reset();
+                updateSummary();
+            } catch (err) {
+                statusMsg.className = "status-msg status-error";
+                statusMsg.textContent = "تعذر إرسال التسجيل حالياً. تأكد من الاتصال بالإنترنت.";
+                statusMsg.style.display = "block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "سجّل الآن";
+            }
+        });
+
+        updateSummary();
+    </script>
+</body>
+</html>
 
